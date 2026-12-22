@@ -15,4 +15,4 @@ install: -install-mechanic
 	$(Q) eng/install "${_GO_OUTPUT_DIR}/$*" $(PREFIX)/bin
 
 lint:
-	$(Q) go run honnef.co/go/tools/cmd/staticcheck -checks 'all,-ST*' $(shell go list ./...)
+	$(Q) go tool staticcheck -checks 'all,-ST*' $(shell go list ./...)
