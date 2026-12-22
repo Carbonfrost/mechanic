@@ -6,7 +6,7 @@ require (
 	github.com/Carbonfrost/joe-cli v0.5.2
 	github.com/onsi/ginkgo/v2 v2.40.0
 	github.com/onsi/gomega v1.47.2
-	github.com/yuin/goldmark v1.5.4
+	github.com/yuin/goldmark v1.8.8
 )
 
 require (
