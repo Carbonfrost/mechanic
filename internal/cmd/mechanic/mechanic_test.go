@@ -22,7 +22,7 @@ var _ = Describe("NewApp", func() {
 			app.Stdout = &output
 			arguments, _ := cli.Split(args)
 
-			err := app.RunContext(context.Background(), arguments)
+			err := app.RunContext(context.Background(), arguments...)
 			Expect(err).NotTo(HaveOccurred())
 			Expect(output.String()).To(expected)
 		},

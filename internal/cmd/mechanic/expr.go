@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	cli "github.com/Carbonfrost/joe-cli"
+	"github.com/Carbonfrost/joe-cli/extensions/expr"
 	"github.com/Carbonfrost/mechanic/pkg/markdown"
 	"github.com/yuin/goldmark/ast"
 )
@@ -22,8 +23,8 @@ func newSet(n ast.Node) *nodeSet {
 	}
 }
 
-func Exprs() []*cli.Expr {
-	return []*cli.Expr{
+func Exprs() []*expr.Expr {
+	return []*expr.Expr{
 		{
 			Name:     "header", // -header
 			Evaluate: nodesOfType(ast.KindHeading),
@@ -32,7 +33,7 @@ func Exprs() []*cli.Expr {
 	}
 }
 
-func Predicate(filter func(*cli.Context, ast.Node) bool) cli.EvaluatorFunc {
+func Predicate(filter func(*cli.Context, ast.Node) bool) expr.EvaluatorFunc {
 	return func(c *cli.Context, v any, yield func(any) error) error {
 		switch val := v.(type) {
 		case ast.Node:
@@ -56,7 +57,7 @@ func Predicate(filter func(*cli.Context, ast.Node) bool) cli.EvaluatorFunc {
 	}
 }
 
-func Render(source []byte) cli.Evaluator {
+func Render(source []byte) expr.Evaluator {
 	return Predicate(func(ctx *cli.Context, node ast.Node) bool {
 		renderer := markdown.Must(markdown.Services(ctx)).Renderer()
 		err := renderer.Render(ctx.Stdout, source, node)
@@ -69,8 +70,8 @@ func alwaysTrue(a ast.Node, err error) bool {
 	return true
 }
 
-func ensurePrinter(e *cli.Expression, source []byte) *cli.Expression {
-	e.Append(cli.NewExprBinding(Render(source)))
+func ensurePrinter(e *expr.Expression, source []byte) *expr.Expression {
+	e.Append(expr.NewBindingEvaluator(Render(source)))
 	return e
 }
 
@@ -86,7 +87,7 @@ func (s *nodeSet) Walk(fn func(ast.Node, bool) (ast.WalkStatus, error)) error {
 	return nil
 }
 
-func nodesOfType(kind ast.NodeKind) cli.Evaluator {
+func nodesOfType(kind ast.NodeKind) expr.Evaluator {
 	return Predicate(func(c *cli.Context, n ast.Node) bool {
 		return n.Kind() == kind
 	})

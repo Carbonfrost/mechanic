@@ -6,6 +6,7 @@ import (
 
 	cli "github.com/Carbonfrost/joe-cli"
 	"github.com/Carbonfrost/joe-cli/extensions/color"
+	"github.com/Carbonfrost/joe-cli/extensions/expr"
 	"github.com/Carbonfrost/mechanic/internal/build"
 	"github.com/Carbonfrost/mechanic/pkg/markdown"
 	"github.com/yuin/goldmark/ast"
@@ -13,7 +14,7 @@ import (
 )
 
 func Run(args []string) {
-	NewApp().Run(args)
+	NewApp().Run(args...)
 }
 
 func NewApp() *cli.App {
@@ -36,7 +37,7 @@ func NewApp() *cli.App {
 			},
 			{
 				Name: "expression",
-				Value: &cli.Expression{
+				Value: &expr.Expression{
 					Exprs: Exprs(),
 				},
 			},
@@ -55,7 +56,7 @@ func processExpression(c *cli.Context) error {
 			return err
 		}
 
-		exp := ensurePrinter(c.Expression("expression"), source)
+		exp := ensurePrinter(expr.FromContext(c, "expression"), source)
 		return exp.Evaluate(c, newSet(node))
 	})
 }
