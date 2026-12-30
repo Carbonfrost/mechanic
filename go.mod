@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/Carbonfrost/joe-cli v0.26.0
-	github.com/onsi/ginkgo/v2 v2.40.0
+	github.com/onsi/ginkgo/v2 v2.40.4
 	github.com/onsi/gomega v1.47.2
 	github.com/yuin/goldmark v1.8.8
 )
