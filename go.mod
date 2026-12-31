@@ -4,8 +4,8 @@ go 1.27.0
 
 require (
 	github.com/Carbonfrost/joe-cli v0.26.0
-	github.com/onsi/ginkgo/v2 v2.40.0
-	github.com/onsi/gomega v1.47.2
+	github.com/onsi/ginkgo/v2 v2.41.0
+	github.com/onsi/gomega v1.47.6
 	github.com/yuin/goldmark v1.8.8
 )
 
@@ -28,7 +28,7 @@ require (
 	github.com/go-toolsmith/strparse v1.1.0 // indirect
 	github.com/go-toolsmith/typep v1.1.0 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
-	github.com/google/pprof v0.0.0-20261213200306-ca7c90aa472b // indirect
+	github.com/google/pprof v0.0.0-20261226191747-6a9d7e0fa8d5 // indirect
 	github.com/hashicorp/go-version v1.9.0 // indirect
 	github.com/juju/ansiterm v1.0.0 // indirect
 	github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51 // indirect
